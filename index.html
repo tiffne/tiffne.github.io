@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tiffanie ✦ aspiring game dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #fdf6ff;
+    --surface:  #ffffff;
+    --lavender: #ede6ff;
+    --mint:     #e2f7f0;
+    --peach:    #ffe8e0;
+    --border:   #ecdeff;
+    --lav-text: #7c5cbf;
+    --mint-text:#2e8c6a;
+    --peach-text:#c4603a;
+    --body:     #4a4060;
+    --muted:    #9b8fac;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+  .blob-1 { width: 420px; height: 420px; background: #f0e6ff; top: -140px; left: -110px; }
+  .blob-2 { width: 300px; height: 300px; background: #dff7ef; top: 45%; right: -90px; }
+  .blob-3 { width: 260px; height: 260px; background: #ffeae0; bottom: 40px; left: 5%; }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(253,246,255,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .nav-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: var(--lav-text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot {
+    color: #b089f5;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lav-text); }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .hero {
+    padding: 5.5rem 0 4rem;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lavender);
+    color: var(--lav-text);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 16px;
+    border-radius: 99px;
+    margin-bottom: 1.75rem;
+    border: 1.5px solid #d9c6ff;
+  }
+
+  .hero-badge .dot { color: #b089f5; }
+
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #3d2d6e;
+    margin-bottom: 1.25rem;
+  }
+
+  .underline-wave {
+    color: var(--lav-text);
+    position: relative;
+    display: inline-block;
+  }
+
+  .underline-wave::after {
+    content: '';
+    display: block;
+    height: 5px;
+    border-radius: 99px;
+    background: #d4b8ff;
+    margin-top: 3px;
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto 2.25rem;
+    line-height: 1.8;
+  }
+
+  .hero-sub strong { color: var(--body); font-weight: 700; }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 22px;
+    border-radius: 99px;
+    transition: transform 0.18s, filter 0.18s;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-primary {
+    background: #c9a8ff;
+    color: #3d2d6e;
+    border: 2px solid #b898ee;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
+
+  .btn-ghost {
+    background: white;
+    color: var(--body);
+    border: 2px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: #c9a8ff; color: var(--lav-text); transform: translateY(-2px); }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .section-pill {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    background: var(--lavender);
+    color: var(--lav-text);
+    padding: 4px 14px;
+    border-radius: 99px;
+    border: 1.5px solid #d9c6ff;
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1.5px;
+    background: var(--border);
+    border-radius: 99px;
+  }
+
+  .games { padding: 1rem 0 4rem; }
+
+  .game-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .game-card {
+    background: white;
+    border-radius: 22px;
+    border: 2px solid var(--border);
+    padding: 1.75rem 2rem 1.75rem 1.5rem;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1.25rem;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .game-card:hover { transform: translateY(-3px); border-color: #c9a8ff; }
+
+  .game-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .c1::before { background: linear-gradient(90deg, #c9a8ff, #f5b8d5); }
+  .c2::before { background: linear-gradient(90deg, #90dfc0, #a8d8ff); }
+  .c3::before { background: linear-gradient(90deg, #ffc09e, #ffd890); }
+
+  .game-num {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .c1 .game-num { background: var(--lavender); color: var(--lav-text); }
+  .c2 .game-num { background: var(--mint);     color: var(--mint-text); }
+  .c3 .game-num { background: var(--peach);    color: var(--peach-text); }
+
+  .game-body { display: flex; flex-direction: column; gap: 10px; }
+
+  .game-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #3d2d6e;
+    letter-spacing: -0.01em;
+  }
+
+  .game-desc { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+  .game-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .tag {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 11px;
+    border-radius: 99px;
+  }
+
+  .c1 .tag { background: var(--lavender); color: var(--lav-text); }
+  .c2 .tag { background: var(--mint);     color: var(--mint-text); }
+  .c3 .tag { background: var(--peach);    color: var(--peach-text); }
+
+  .game-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+
+  .game-link {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 5px 15px;
+    border-radius: 99px;
+    border: 1.5px solid;
+    transition: transform 0.15s, filter 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .c1 .game-link { border-color: #d4b8ff; color: var(--lav-text);  background: var(--lavender); }
+  .c2 .game-link { border-color: #9edfc5; color: var(--mint-text); background: var(--mint); }
+  .c3 .game-link { border-color: #ffc4a8; color: var(--peach-text);background: var(--peach); }
+
+  .game-link:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+  .footer {
+    border-top: 2px solid var(--border);
+    padding: 2rem 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--lav-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-right {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .footer-right a {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: var(--lav-text);
+    background: var(--lavender);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    transition: filter 0.15s;
+  }
+
+  .footer-right a:hover { filter: brightness(0.94); }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: floatUp 0.5s ease both; }
+  .hero-badge  { animation-delay: 0.05s; }
+  .hero h1     { animation-delay: 0.13s; }
+  .hero-sub    { animation-delay: 0.21s; }
+  .hero-cta    { animation-delay: 0.29s; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0.9rem 1.25rem; }
+    .wrap { padding: 0 1.25rem; }
+    .hero { padding: 3.5rem 0 2.5rem; }
+    .game-card { grid-template-columns: 1fr; }
+    .game-num { display: none; }
+    .footer { padding: 1.5rem 0 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <div class="nav-name">✦ tiffanie</div>
+  <ul class="nav-links">
+    <li><a href="#games">games</a></li>
+    <li><a href="https://github.com/tiffne" target="_blank" rel="noopener">github</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-badge">✦ unity developer &nbsp;·&nbsp; available for co-op ✦</div>
+    <h1>hi, i'm <span class="underline-wave">tiffanie</span> !</h1>
+    <p class="hero-sub">
+      i make games in <strong>Unity</strong> ranging from rhythm fighters to cozy sims, idle clickers, and more.
+      i work across UI/UX design, 2D art assets, and code to ship polished, playable experiences.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#games">see my games ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/tiffne" target="_blank" rel="noopener">github ↗</a>
+    </div>
+  </section>
+
+  <section class="games" id="games">
+    <div class="section-head">
+      <div class="section-pill">projects</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="game-grid">
+
+      <div class="game-card c1">
+        <div class="game-num">01</div>
+        <div class="game-body">
+          <div class="game-title">Touché Tempo</div>
+          <p class="game-desc"><strong style="color: var(--lav-text);">✦ 1st Place in Accessibility at Level Up Showcase 2026 ✦</strong><br>A rhythm-fighter mashup where you duel through the Devil's tournament as a silent fencer. Read visual and audio cues, switch between three stances, and master two-phase combat across unique opponents. Explore the HUB and speak with your opponents to uncover lore.</p>
+          <div class="game-tags">
+            <span class="tag">Unity</span>
+            <span class="tag">Rhythm</span>
+            <span class="tag">Fighter</span>
+            <span class="tag">2D</span>
+          </div>
+          <div class="game-links">
+            <a class="game-link" href="https://mankirt-hothi.itch.io/touche-tempo" target="_blank" rel="noopener">play on itch.io ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card c2">
+        <div class="game-num">02</div>
+        <div class="game-body">
+          <div class="game-title">Joanna's Diner</div>
+          <p class="game-desc">You're Joanna, a cow running a diner in a town full of carnivores who'd eat you if they found out the truth. Manage your disguises, cook orders, and stay calm enough to save up for a one-way ticket out.</p>
+          <div class="game-tags">
+            <span class="tag">Unity</span>
+            <span class="tag">Cooking sim</span>
+            <span class="tag">Management</span>
+            <span class="tag">Narrative</span>
+          </div>
+          <div class="game-links">
+            <a class="game-link" href="https://theojammm.itch.io/joannas-diner" target="_blank" rel="noopener">play on itch.io ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card c3">
+        <div class="game-num">03</div>
+        <div class="game-body">
+          <div class="game-title">Idle Galaxy</div>
+          <p class="game-desc">A galaxy-themed idle clicker built in Unity. Click to grow your cosmic universe and sink into the meditative loop of incremental progression!</p>
+          <div class="game-tags">
+            <span class="tag">Unity</span>
+            <span class="tag">Idle clicker</span>
+            <span class="tag">Casual</span>
+          </div>
+          <div class="game-links">
+            <a class="game-link" href="https://tiffne.itch.io/idle-galaxy" target="_blank" rel="noopener">play on itch.io ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-name">✦ tiffanie</div>
+    <div class="footer-right">
+      <a href="https://github.com/tiffne" target="_blank" rel="noopener">github ↗</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
